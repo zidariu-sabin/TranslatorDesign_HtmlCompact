@@ -1,0 +1,245 @@
+// Generated from /home/linux/Personal/Facultate/an4/TranslatorDesign/Projects/IntelliJ_Antlr_parser/src/html_compact_lexical_analyzer/lexical_analyzer.g4 by ANTLR 4.13.2
+package html_compact_lexical_analyzer;
+import org.antlr.v4.runtime.Lexer;
+import org.antlr.v4.runtime.CharStream;
+import org.antlr.v4.runtime.Token;
+import org.antlr.v4.runtime.TokenStream;
+import org.antlr.v4.runtime.*;
+import org.antlr.v4.runtime.atn.*;
+import org.antlr.v4.runtime.dfa.DFA;
+import org.antlr.v4.runtime.misc.*;
+
+@SuppressWarnings({"all", "warnings", "unchecked", "unused", "cast", "CheckReturnValue", "this-escape"})
+public class lexical_analyzer extends Lexer {
+	static { RuntimeMetaData.checkVersion("4.13.2", RuntimeMetaData.VERSION); }
+
+	protected static final DFA[] _decisionToDFA;
+	protected static final PredictionContextCache _sharedContextCache =
+		new PredictionContextCache();
+	public static final int
+		TAG_OPEN=1, TAG_END_OPEN=2, NAME=3, HTML_COMMENT=4, WS=5, HTML_TEXT=6, 
+		TAG_EQUALS=7, TAG_NAME=8, TAG_CLOSE=9, TAG_SLASH_CLOSE=10, TAG_SLASH=11, 
+		ATTVALUE_VALUE=12, ATTRIBUTE=13;
+	public static final int
+		TAG=1, ATTVALUE=2;
+	public static String[] channelNames = {
+		"DEFAULT_TOKEN_CHANNEL", "HIDDEN"
+	};
+
+	public static String[] modeNames = {
+		"DEFAULT_MODE", "TAG", "ATTVALUE"
+	};
+
+	private static String[] makeRuleNames() {
+		return new String[] {
+			"TAG_OPEN", "TAG_END_OPEN", "NAME", "HTML_COMMENT", "WS", "HTML_TEXT", 
+			"TAG_EQUALS", "TAG_NAME", "TAG_CLOSE", "TAG_SLASH_CLOSE", "TAG_SLASH", 
+			"ATTVALUE_VALUE", "ATTRIBUTE", "HEXCHARS", "HEXDIGIT", "DIGIT", "TAG_NameChar", 
+			"TAG_NameStartChar", "ATTCHARS", "ATTCHAR", "DECCHARS", "DOUBLE_QUOTE_STRING", 
+			"SINGLE_QUOTE_STRING"
+		};
+	}
+	public static final String[] ruleNames = makeRuleNames();
+
+	private static String[] makeLiteralNames() {
+		return new String[] {
+			null, "'<'", "'</'", null, null, null, null, "'='", null, "'>'", null, 
+			"'/'"
+		};
+	}
+	private static final String[] _LITERAL_NAMES = makeLiteralNames();
+	private static String[] makeSymbolicNames() {
+		return new String[] {
+			null, "TAG_OPEN", "TAG_END_OPEN", "NAME", "HTML_COMMENT", "WS", "HTML_TEXT", 
+			"TAG_EQUALS", "TAG_NAME", "TAG_CLOSE", "TAG_SLASH_CLOSE", "TAG_SLASH", 
+			"ATTVALUE_VALUE", "ATTRIBUTE"
+		};
+	}
+	private static final String[] _SYMBOLIC_NAMES = makeSymbolicNames();
+	public static final Vocabulary VOCABULARY = new VocabularyImpl(_LITERAL_NAMES, _SYMBOLIC_NAMES);
+
+	/**
+	 * @deprecated Use {@link #VOCABULARY} instead.
+	 */
+	@Deprecated
+	public static final String[] tokenNames;
+	static {
+		tokenNames = new String[_SYMBOLIC_NAMES.length];
+		for (int i = 0; i < tokenNames.length; i++) {
+			tokenNames[i] = VOCABULARY.getLiteralName(i);
+			if (tokenNames[i] == null) {
+				tokenNames[i] = VOCABULARY.getSymbolicName(i);
+			}
+
+			if (tokenNames[i] == null) {
+				tokenNames[i] = "<INVALID>";
+			}
+		}
+	}
+
+	@Override
+	@Deprecated
+	public String[] getTokenNames() {
+		return tokenNames;
+	}
+
+	@Override
+
+	public Vocabulary getVocabulary() {
+		return VOCABULARY;
+	}
+
+
+	public lexical_analyzer(CharStream input) {
+		super(input);
+		_interp = new LexerATNSimulator(this,_ATN,_decisionToDFA,_sharedContextCache);
+	}
+
+	@Override
+	public String getGrammarFileName() { return "lexical_analyzer.g4"; }
+
+	@Override
+	public String[] getRuleNames() { return ruleNames; }
+
+	@Override
+	public String getSerializedATN() { return _serializedATN; }
+
+	@Override
+	public String[] getChannelNames() { return channelNames; }
+
+	@Override
+	public String[] getModeNames() { return modeNames; }
+
+	@Override
+	public ATN getATN() { return _ATN; }
+
+	public static final String _serializedATN =
+		"\u0004\u0000\r\u00bb\u0006\uffff\uffff\u0006\uffff\uffff\u0006\uffff\uffff"+
+		"\u0002\u0000\u0007\u0000\u0002\u0001\u0007\u0001\u0002\u0002\u0007\u0002"+
+		"\u0002\u0003\u0007\u0003\u0002\u0004\u0007\u0004\u0002\u0005\u0007\u0005"+
+		"\u0002\u0006\u0007\u0006\u0002\u0007\u0007\u0007\u0002\b\u0007\b\u0002"+
+		"\t\u0007\t\u0002\n\u0007\n\u0002\u000b\u0007\u000b\u0002\f\u0007\f\u0002"+
+		"\r\u0007\r\u0002\u000e\u0007\u000e\u0002\u000f\u0007\u000f\u0002\u0010"+
+		"\u0007\u0010\u0002\u0011\u0007\u0011\u0002\u0012\u0007\u0012\u0002\u0013"+
+		"\u0007\u0013\u0002\u0014\u0007\u0014\u0002\u0015\u0007\u0015\u0002\u0016"+
+		"\u0007\u0016\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0000\u0001\u0001"+
+		"\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0001\u0002\u0004\u0002"+
+		"<\b\u0002\u000b\u0002\f\u0002=\u0001\u0003\u0001\u0003\u0001\u0003\u0001"+
+		"\u0003\u0001\u0003\u0001\u0003\u0005\u0003F\b\u0003\n\u0003\f\u0003I\t"+
+		"\u0003\u0001\u0003\u0001\u0003\u0001\u0003\u0001\u0003\u0001\u0004\u0001"+
+		"\u0004\u0003\u0004Q\b\u0004\u0001\u0004\u0004\u0004T\b\u0004\u000b\u0004"+
+		"\f\u0004U\u0001\u0004\u0001\u0004\u0001\u0005\u0004\u0005[\b\u0005\u000b"+
+		"\u0005\f\u0005\\\u0001\u0006\u0001\u0006\u0001\u0006\u0001\u0006\u0001"+
+		"\u0007\u0001\u0007\u0005\u0007e\b\u0007\n\u0007\f\u0007h\t\u0007\u0001"+
+		"\b\u0001\b\u0001\b\u0001\b\u0001\t\u0001\t\u0001\t\u0001\t\u0001\t\u0001"+
+		"\n\u0001\n\u0001\u000b\u0005\u000bv\b\u000b\n\u000b\f\u000by\t\u000b\u0001"+
+		"\u000b\u0001\u000b\u0001\u000b\u0001\u000b\u0001\f\u0001\f\u0001\f\u0001"+
+		"\f\u0001\f\u0003\f\u0084\b\f\u0001\r\u0001\r\u0004\r\u0088\b\r\u000b\r"+
+		"\f\r\u0089\u0001\u000e\u0001\u000e\u0001\u000f\u0001\u000f\u0001\u0010"+
+		"\u0001\u0010\u0001\u0010\u0003\u0010\u0093\b\u0010\u0001\u0011\u0001\u0011"+
+		"\u0001\u0012\u0004\u0012\u0098\b\u0012\u000b\u0012\f\u0012\u0099\u0001"+
+		"\u0012\u0003\u0012\u009d\b\u0012\u0001\u0013\u0003\u0013\u00a0\b\u0013"+
+		"\u0001\u0014\u0004\u0014\u00a3\b\u0014\u000b\u0014\f\u0014\u00a4\u0001"+
+		"\u0014\u0003\u0014\u00a8\b\u0014\u0001\u0015\u0001\u0015\u0005\u0015\u00ac"+
+		"\b\u0015\n\u0015\f\u0015\u00af\t\u0015\u0001\u0015\u0001\u0015\u0001\u0016"+
+		"\u0001\u0016\u0005\u0016\u00b5\b\u0016\n\u0016\f\u0016\u00b8\t\u0016\u0001"+
+		"\u0016\u0001\u0016\u0001G\u0000\u0017\u0003\u0001\u0005\u0002\u0007\u0003"+
+		"\t\u0004\u000b\u0005\r\u0006\u000f\u0007\u0011\b\u0013\t\u0015\n\u0017"+
+		"\u000b\u0019\f\u001b\r\u001d\u0000\u001f\u0000!\u0000#\u0000%\u0000\'"+
+		"\u0000)\u0000+\u0000-\u0000/\u0000\u0003\u0000\u0001\u0002\n\u0003\u0000"+
+		" !AZaz\u0002\u0000\t\t  \u0001\u0000<<\u0003\u000009AFaf\u0001\u00000"+
+		"9\u0002\u0000-.__\u0003\u0000::AZaz\u0007\u0000##+;==??AZ__az\u0002\u0000"+
+		"\"\"<<\u0002\u0000\'\'<<\u00c3\u0000\u0003\u0001\u0000\u0000\u0000\u0000"+
+		"\u0005\u0001\u0000\u0000\u0000\u0000\u0007\u0001\u0000\u0000\u0000\u0000"+
+		"\t\u0001\u0000\u0000\u0000\u0000\u000b\u0001\u0000\u0000\u0000\u0000\r"+
+		"\u0001\u0000\u0000\u0000\u0000\u000f\u0001\u0000\u0000\u0000\u0001\u0011"+
+		"\u0001\u0000\u0000\u0000\u0001\u0013\u0001\u0000\u0000\u0000\u0001\u0015"+
+		"\u0001\u0000\u0000\u0000\u0001\u0017\u0001\u0000\u0000\u0000\u0002\u0019"+
+		"\u0001\u0000\u0000\u0000\u0002\u001b\u0001\u0000\u0000\u0000\u00031\u0001"+
+		"\u0000\u0000\u0000\u00055\u0001\u0000\u0000\u0000\u0007;\u0001\u0000\u0000"+
+		"\u0000\t?\u0001\u0000\u0000\u0000\u000bS\u0001\u0000\u0000\u0000\rZ\u0001"+
+		"\u0000\u0000\u0000\u000f^\u0001\u0000\u0000\u0000\u0011b\u0001\u0000\u0000"+
+		"\u0000\u0013i\u0001\u0000\u0000\u0000\u0015m\u0001\u0000\u0000\u0000\u0017"+
+		"r\u0001\u0000\u0000\u0000\u0019w\u0001\u0000\u0000\u0000\u001b\u0083\u0001"+
+		"\u0000\u0000\u0000\u001d\u0085\u0001\u0000\u0000\u0000\u001f\u008b\u0001"+
+		"\u0000\u0000\u0000!\u008d\u0001\u0000\u0000\u0000#\u0092\u0001\u0000\u0000"+
+		"\u0000%\u0094\u0001\u0000\u0000\u0000\'\u0097\u0001\u0000\u0000\u0000"+
+		")\u009f\u0001\u0000\u0000\u0000+\u00a2\u0001\u0000\u0000\u0000-\u00a9"+
+		"\u0001\u0000\u0000\u0000/\u00b2\u0001\u0000\u0000\u000012\u0005<\u0000"+
+		"\u000023\u0001\u0000\u0000\u000034\u0006\u0000\u0000\u00004\u0004\u0001"+
+		"\u0000\u0000\u000056\u0005<\u0000\u000067\u0005/\u0000\u000078\u0001\u0000"+
+		"\u0000\u000089\u0006\u0001\u0000\u00009\u0006\u0001\u0000\u0000\u0000"+
+		":<\u0007\u0000\u0000\u0000;:\u0001\u0000\u0000\u0000<=\u0001\u0000\u0000"+
+		"\u0000=;\u0001\u0000\u0000\u0000=>\u0001\u0000\u0000\u0000>\b\u0001\u0000"+
+		"\u0000\u0000?@\u0005<\u0000\u0000@A\u0005!\u0000\u0000AB\u0005-\u0000"+
+		"\u0000BC\u0005-\u0000\u0000CG\u0001\u0000\u0000\u0000DF\t\u0000\u0000"+
+		"\u0000ED\u0001\u0000\u0000\u0000FI\u0001\u0000\u0000\u0000GH\u0001\u0000"+
+		"\u0000\u0000GE\u0001\u0000\u0000\u0000HJ\u0001\u0000\u0000\u0000IG\u0001"+
+		"\u0000\u0000\u0000JK\u0005-\u0000\u0000KL\u0005-\u0000\u0000LM\u0005>"+
+		"\u0000\u0000M\n\u0001\u0000\u0000\u0000NT\u0007\u0001\u0000\u0000OQ\u0005"+
+		"\r\u0000\u0000PO\u0001\u0000\u0000\u0000PQ\u0001\u0000\u0000\u0000QR\u0001"+
+		"\u0000\u0000\u0000RT\u0005\n\u0000\u0000SN\u0001\u0000\u0000\u0000SP\u0001"+
+		"\u0000\u0000\u0000TU\u0001\u0000\u0000\u0000US\u0001\u0000\u0000\u0000"+
+		"UV\u0001\u0000\u0000\u0000VW\u0001\u0000\u0000\u0000WX\u0006\u0004\u0001"+
+		"\u0000X\f\u0001\u0000\u0000\u0000Y[\b\u0002\u0000\u0000ZY\u0001\u0000"+
+		"\u0000\u0000[\\\u0001\u0000\u0000\u0000\\Z\u0001\u0000\u0000\u0000\\]"+
+		"\u0001\u0000\u0000\u0000]\u000e\u0001\u0000\u0000\u0000^_\u0005=\u0000"+
+		"\u0000_`\u0001\u0000\u0000\u0000`a\u0006\u0006\u0002\u0000a\u0010\u0001"+
+		"\u0000\u0000\u0000bf\u0003%\u0011\u0000ce\u0003#\u0010\u0000dc\u0001\u0000"+
+		"\u0000\u0000eh\u0001\u0000\u0000\u0000fd\u0001\u0000\u0000\u0000fg\u0001"+
+		"\u0000\u0000\u0000g\u0012\u0001\u0000\u0000\u0000hf\u0001\u0000\u0000"+
+		"\u0000ij\u0005>\u0000\u0000jk\u0001\u0000\u0000\u0000kl\u0006\b\u0003"+
+		"\u0000l\u0014\u0001\u0000\u0000\u0000mn\u0003\u0017\n\u0000no\u0005>\u0000"+
+		"\u0000op\u0001\u0000\u0000\u0000pq\u0006\t\u0003\u0000q\u0016\u0001\u0000"+
+		"\u0000\u0000rs\u0005/\u0000\u0000s\u0018\u0001\u0000\u0000\u0000tv\u0005"+
+		" \u0000\u0000ut\u0001\u0000\u0000\u0000vy\u0001\u0000\u0000\u0000wu\u0001"+
+		"\u0000\u0000\u0000wx\u0001\u0000\u0000\u0000xz\u0001\u0000\u0000\u0000"+
+		"yw\u0001\u0000\u0000\u0000z{\u0003\u001b\f\u0000{|\u0001\u0000\u0000\u0000"+
+		"|}\u0006\u000b\u0003\u0000}\u001a\u0001\u0000\u0000\u0000~\u0084\u0003"+
+		"-\u0015\u0000\u007f\u0084\u0003/\u0016\u0000\u0080\u0084\u0003\'\u0012"+
+		"\u0000\u0081\u0084\u0003\u001d\r\u0000\u0082\u0084\u0003+\u0014\u0000"+
+		"\u0083~\u0001\u0000\u0000\u0000\u0083\u007f\u0001\u0000\u0000\u0000\u0083"+
+		"\u0080\u0001\u0000\u0000\u0000\u0083\u0081\u0001\u0000\u0000\u0000\u0083"+
+		"\u0082\u0001\u0000\u0000\u0000\u0084\u001c\u0001\u0000\u0000\u0000\u0085"+
+		"\u0087\u0005#\u0000\u0000\u0086\u0088\u0003\u001f\u000e\u0000\u0087\u0086"+
+		"\u0001\u0000\u0000\u0000\u0088\u0089\u0001\u0000\u0000\u0000\u0089\u0087"+
+		"\u0001\u0000\u0000\u0000\u0089\u008a\u0001\u0000\u0000\u0000\u008a\u001e"+
+		"\u0001\u0000\u0000\u0000\u008b\u008c\u0007\u0003\u0000\u0000\u008c \u0001"+
+		"\u0000\u0000\u0000\u008d\u008e\u0007\u0004\u0000\u0000\u008e\"\u0001\u0000"+
+		"\u0000\u0000\u008f\u0093\u0003%\u0011\u0000\u0090\u0093\u0007\u0005\u0000"+
+		"\u0000\u0091\u0093\u0003!\u000f\u0000\u0092\u008f\u0001\u0000\u0000\u0000"+
+		"\u0092\u0090\u0001\u0000\u0000\u0000\u0092\u0091\u0001\u0000\u0000\u0000"+
+		"\u0093$\u0001\u0000\u0000\u0000\u0094\u0095\u0007\u0006\u0000\u0000\u0095"+
+		"&\u0001\u0000\u0000\u0000\u0096\u0098\u0003)\u0013\u0000\u0097\u0096\u0001"+
+		"\u0000\u0000\u0000\u0098\u0099\u0001\u0000\u0000\u0000\u0099\u0097\u0001"+
+		"\u0000\u0000\u0000\u0099\u009a\u0001\u0000\u0000\u0000\u009a\u009c\u0001"+
+		"\u0000\u0000\u0000\u009b\u009d\u0005 \u0000\u0000\u009c\u009b\u0001\u0000"+
+		"\u0000\u0000\u009c\u009d\u0001\u0000\u0000\u0000\u009d(\u0001\u0000\u0000"+
+		"\u0000\u009e\u00a0\u0007\u0007\u0000\u0000\u009f\u009e\u0001\u0000\u0000"+
+		"\u0000\u00a0*\u0001\u0000\u0000\u0000\u00a1\u00a3\u0003!\u000f\u0000\u00a2"+
+		"\u00a1\u0001\u0000\u0000\u0000\u00a3\u00a4\u0001\u0000\u0000\u0000\u00a4"+
+		"\u00a2\u0001\u0000\u0000\u0000\u00a4\u00a5\u0001\u0000\u0000\u0000\u00a5"+
+		"\u00a7\u0001\u0000\u0000\u0000\u00a6\u00a8\u0005%\u0000\u0000\u00a7\u00a6"+
+		"\u0001\u0000\u0000\u0000\u00a7\u00a8\u0001\u0000\u0000\u0000\u00a8,\u0001"+
+		"\u0000\u0000\u0000\u00a9\u00ad\u0005\"\u0000\u0000\u00aa\u00ac\b\b\u0000"+
+		"\u0000\u00ab\u00aa\u0001\u0000\u0000\u0000\u00ac\u00af\u0001\u0000\u0000"+
+		"\u0000\u00ad\u00ab\u0001\u0000\u0000\u0000\u00ad\u00ae\u0001\u0000\u0000"+
+		"\u0000\u00ae\u00b0\u0001\u0000\u0000\u0000\u00af\u00ad\u0001\u0000\u0000"+
+		"\u0000\u00b0\u00b1\u0005\"\u0000\u0000\u00b1.\u0001\u0000\u0000\u0000"+
+		"\u00b2\u00b6\u0005\'\u0000\u0000\u00b3\u00b5\b\t\u0000\u0000\u00b4\u00b3"+
+		"\u0001\u0000\u0000\u0000\u00b5\u00b8\u0001\u0000\u0000\u0000\u00b6\u00b4"+
+		"\u0001\u0000\u0000\u0000\u00b6\u00b7\u0001\u0000\u0000\u0000\u00b7\u00b9"+
+		"\u0001\u0000\u0000\u0000\u00b8\u00b6\u0001\u0000\u0000\u0000\u00b9\u00ba"+
+		"\u0005\'\u0000\u0000\u00ba0\u0001\u0000\u0000\u0000\u0015\u0000\u0001"+
+		"\u0002=GPSU\\fw\u0083\u0089\u0092\u0099\u009c\u009f\u00a4\u00a7\u00ad"+
+		"\u00b6\u0004\u0005\u0001\u0000\u0006\u0000\u0000\u0005\u0002\u0000\u0004"+
+		"\u0000\u0000";
+	public static final ATN _ATN =
+		new ATNDeserializer().deserialize(_serializedATN.toCharArray());
+	static {
+		_decisionToDFA = new DFA[_ATN.getNumberOfDecisions()];
+		for (int i = 0; i < _ATN.getNumberOfDecisions(); i++) {
+			_decisionToDFA[i] = new DFA(_ATN.getDecisionState(i), i);
+		}
+	}
+}
