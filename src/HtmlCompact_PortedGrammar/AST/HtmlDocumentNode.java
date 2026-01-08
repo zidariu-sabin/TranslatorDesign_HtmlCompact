@@ -11,6 +11,10 @@ public class HtmlDocumentNode extends ASTNode {
         addChild(root);
     }
 
+    public <T> T accept(ASTVisitor<T> visitor) {
+        return visitor.visit(this);
+    }
+
     @Override
     public String getNodeType() {
         return "HtmlDocument";

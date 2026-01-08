@@ -42,6 +42,11 @@ public class ASTBuilderVisitor extends HtmlCompact_parserBaseVisitor<ASTNode> {
             public String getNodeType() { return "Container"; }
             @Override
             public String toString() { return "Container"; }
+            @Override
+            public <T> T accept(ASTVisitor<T> visitor) {
+                // This is a temporary node and should not be visited.
+                return null;
+            }
         };
 
         if (ctx.head_tag() != null) {
@@ -203,8 +208,15 @@ public class ASTBuilderVisitor extends HtmlCompact_parserBaseVisitor<ASTNode> {
     public ASTNode visitText(HtmlCompact_parser.TextContext ctx) {
         // Container for text content
         ASTNode container = new ASTNode() {
+            public <T> T accept(ASTVisitor<T> visitor) {
+                // This node is just a container; visit its children.
+                for (ASTNode child : children) {
+                    child.accept(visitor);
+                }
+                return null;
+            }
             @Override
-            public String getNodeType() { return "TextContainer"; }
+            public String getNodeType() { return "TextContainer"; } // Already there, but for clarity
             @Override
             public String toString() { return "TextContainer"; }
         };
@@ -432,6 +444,36 @@ public class ASTBuilderVisitor extends HtmlCompact_parserBaseVisitor<ASTNode> {
     protected ASTNode aggregateResult(ASTNode aggregate, ASTNode nextResult) {
         if (aggregate == null) return nextResult;
         if (nextResult == null) return aggregate;
-        return aggregate;
+
+        ASTNode container;
+        // If aggregate is already a container, just add to it.
+        if (aggregate.toString().equals("Container") || aggregate.toString().equals("TextContainer")) {
+            container = aggregate;
+        } else {
+            // otherwise, create a new container and add aggregate to it.
+            container = new ASTNode() {
+                @Override public String getNodeType() { return "Container"; }
+                @Override public String toString() { return "Container"; }
+                @Override public <T> T accept(ASTVisitor<T> visitor) {
+                    // This node is just a container; visit its children.
+                    for (ASTNode child : children) {
+                        child.accept(visitor);
+                    }
+                    return null;
+                }
+            };
+            container.addChild(aggregate);
+        }
+
+        // nextResult could also be a container
+        if (nextResult.toString().equals("Container") || nextResult.toString().equals("TextContainer")) {
+            for (ASTNode child : nextResult.getChildren()) {
+                container.addChild(child);
+            }
+        } else {
+            container.addChild(nextResult);
+        }
+
+        return container;
     }
 }

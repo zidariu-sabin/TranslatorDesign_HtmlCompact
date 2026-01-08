@@ -3,7 +3,7 @@ package HtmlCompact_PortedGrammar.AST;
 /**
  * Represents text content
  */
-class TextNode extends ASTNode {
+public class TextNode extends ASTNode {
     private String text;
 
     public TextNode(String text) {
@@ -16,6 +16,10 @@ class TextNode extends ASTNode {
 
     public boolean isEmpty() {
         return text.isEmpty();
+    }
+
+    public <T> T accept(ASTVisitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

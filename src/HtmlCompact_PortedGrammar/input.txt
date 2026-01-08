@@ -1,6 +1,15 @@
 <html>
-    <head></head>
+    <head>
+        <title></title>
+    </head>
     <body>
-        <div class="text-bold mb-5" style="background-color:blue;">test </div>
+        <div id="main div" class="text-bold mb-5" style="background-color:blue;">
+            test
+            <img src="test.jpg">
+        </div>
+        <div id="main div" class="text-bold mb-5" style="background-color:blue;">test1 </div>
+        <center>
+            <font color="red">This is deprecated</font>
+        </center>
     </body>
 </html>

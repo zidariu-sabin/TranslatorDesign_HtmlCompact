@@ -3,7 +3,7 @@ package HtmlCompact_PortedGrammar.AST;
 /**
  * Represents a comment (optional - include if you want comments in AST)
  */
-class CommentNode extends ASTNode {
+public class CommentNode extends ASTNode {
     private String comment;
 
     public CommentNode(String comment) {
@@ -12,6 +12,10 @@ class CommentNode extends ASTNode {
 
     public String getComment() {
         return comment;
+    }
+
+    public <T> T accept(ASTVisitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override

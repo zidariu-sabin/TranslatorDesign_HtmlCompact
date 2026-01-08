@@ -2,6 +2,7 @@ package HtmlCompact_PortedGrammar;
 
 import HtmlCompact_PortedGrammar.AST.ASTBuilderVisitor;
 import HtmlCompact_PortedGrammar.AST.ASTNode;
+import HtmlCompact_PortedGrammar.Analyze.SemanticAnalyzerVisitor;
 import HtmlCompact_PortedGrammar.VisitorPatternTree.ParseTreeVisitor;
 import HtmlCompact_PortedGrammar.TreeBuild.TreeNode;
 import org.antlr.v4.runtime.CharStreams;
@@ -66,6 +67,21 @@ public class Main {
             ASTNode ast = parseTree.accept(astBuilder);
             if (ast != null) {
                 ast.printAST();
+
+                // === SEMANTIC ANALYSIS ===
+                System.out.println("\n" + "=".repeat(60));
+                System.out.println("=== SEMANTIC ANALYSIS ===");
+                System.out.println("=".repeat(60));
+                SemanticAnalyzerVisitor semanticAnalyzer = new SemanticAnalyzerVisitor();
+                ast.accept(semanticAnalyzer);
+                semanticAnalyzer.printErrors();
+
+                // === SYMBOL TABLE ===
+                System.out.println("\n" + "=".repeat(60));
+                System.out.println("=== SYMBOL TABLE ===");
+                System.out.println("=".repeat(60));
+                System.out.println(semanticAnalyzer.getSymbolTable());
+
             } else {
                 System.out.println("Failed to generate AST");
             }

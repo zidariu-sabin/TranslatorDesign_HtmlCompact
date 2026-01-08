@@ -3,7 +3,7 @@ package HtmlCompact_PortedGrammar.AST;
 /**
  * Represents an HTML attribute
  */
-class AttributeNode {
+public class AttributeNode {
     private String name;
     private String value;
 

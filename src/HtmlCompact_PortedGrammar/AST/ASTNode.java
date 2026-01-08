@@ -23,6 +23,8 @@ public abstract class ASTNode {
 
     public abstract String getNodeType();
 
+    public abstract <T> T accept(ASTVisitor<T> visitor);
+
     public void printAST() {
         printAST(0);
     }

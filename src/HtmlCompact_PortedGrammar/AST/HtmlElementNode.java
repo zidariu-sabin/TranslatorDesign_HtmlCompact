@@ -6,7 +6,7 @@ import java.util.Map;
 /**
  * Represents an HTML Element (like <div>, <p>, etc.)
  */
-class HtmlElementNode extends ASTNode {
+public class HtmlElementNode extends ASTNode {
     private String tagName;
     private Map<String, String> attributes = new HashMap<>();
 
@@ -24,6 +24,10 @@ class HtmlElementNode extends ASTNode {
 
     public Map<String, String> getAttributes() {
         return attributes;
+    }
+
+    public <T> T accept(ASTVisitor<T> visitor) {
+        return visitor.visit(this);
     }
 
     @Override
